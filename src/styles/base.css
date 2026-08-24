@@ -1,46 +1,101 @@
 /* ==========================================================
-   base.css — Farben, Schrift, Grundgeruest
+   base.css — Farben, Schrift, Grundgerüst
    ==========================================================
 
-   Alle Farben stehen als CSS-Variablen in :root. Wer das Aussehen
-   aendern will, aendert sie HIER und nirgends sonst. In den
-   Komponenten steht nie ein Hex-Wert direkt.
+   Gestaltungswelt: Metro-Dashboard. Dichtes Kartenraster auf grauem
+   Grund, weiße Karten mit farbiger Kopfleiste, scharfe Kanten,
+   Versalien-Titel. Zahlen sind der Inhalt, nicht Dekoration.
 
-   Das zweite :root gilt, wenn das Geraet auf dunkles Design steht.
-   Nur die Variablen werden neu gesetzt - der restliche CSS-Code
-   bleibt unveraendert und zieht automatisch mit.
+   ALLE Farben stehen hier als Variablen. In components.css und in
+   den Modulen steht nie ein Hex-Wert.
    ========================================================== */
 
 :root {
-  --grund: #f6f7f9;
-  --flaeche: #ffffff;
-  --vertieft: #edeff3;
-  --schrift: #151a21;
-  --schrift-weich: #3d4653;
-  --gedaempft: #69727f;
-  --linie: #dbdfe6;
-  --akzent: #14544a;
-  --akzent-schrift: #0f4038;
-  --akzent-auf-farbe: #ffffff;
-  --warnung: #9c4a22;
+  color-scheme: light;
 
-  --radius: 10px;
-  --spalte: 640px;
+  /* --- Flächen --- */
+  --grund: #e9ebee;          /* Seitenhintergrund, grau wie im Vorbild */
+  --flaeche: #ffffff;        /* Karten */
+  --vertieft: #f2f4f6;       /* Eingabefelder */
+  --leiste: #2b353e;         /* Seitenleiste */
+  --leiste-tief: #222a31;
+
+  /* --- Schrift --- */
+  --schrift: #1c2229;
+  --schrift-weich: #4a5560;
+  --gedaempft: #6f7883;
+  --auf-farbe: #ffffff;
+
+  /* --- Linien --- */
+  --linie: #d8dce1;
+  --linie-zart: #e7eaed;
+
+  /* --- Kartenköpfe ---
+     Das Vorbild nutzt helles Cyan mit weißem Text: 2,62:1 und damit
+     unlesbar. Gleicher Charakter, aber vertieft auf 5,57:1. */
+  --kopf-akzent: #0b6f9c;
+  --kopf-neutral: #3d4a55;
+
+  --akzent: #0b6f9c;
+  --akzent-hell: #29abe2;    /* nur für Flächen, nie hinter Text */
+  --akzent-flaeche: #0b6f9c; /* Knopfflächen: weißer Text ergibt 5,57:1 */
+
+  /* --- Zustände --- */
+  --gut: #1baf7a;
+  --warnung: #c25a20;
+  --fehler: #c0392b;
+
+  /* --- Datenreihen (validiert, Kontrast-Relief über Beschriftung) --- */
+  --reihe-1: #2a78d6;
+  --reihe-2: #eb6834;
+  --reihe-3: #1baf7a;
+  --reihe-4: #eda100;
+  --reihe-5: #e87ba4;
+  --reihe-6: #008300;
+
+  /* --- Maße --- */
+  --radius: 2px;             /* Metro heißt: fast scharfe Kanten */
+  --leiste-breit: 232px;
+  --schatten: 0 1px 2px rgba(28, 34, 41, .06), 0 4px 12px -6px rgba(28, 34, 41, .12);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --grund: #0e1216;
-    --flaeche: #151a20;
-    --vertieft: #1b2129;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --grund: #0d1114;
+    --flaeche: #161c22;
+    --vertieft: #1e252c;
+    --leiste: #11161b;
+    --leiste-tief: #0c1014;
+
     --schrift: #e7eaef;
-    --schrift-weich: #b9c1cc;
-    --gedaempft: #8a939f;
-    --linie: #2a323c;
-    --akzent: #57b8a2;
-    --akzent-schrift: #7fd0bc;
-    --akzent-auf-farbe: #0e1216;
+    --schrift-weich: #b3bcc6;
+    --gedaempft: #7e8894;
+    --auf-farbe: #ffffff;
+
+    --linie: #29323b;
+    --linie-zart: #212930;
+
+    --kopf-akzent: #0b6f9c;
+    --kopf-neutral: #37434e;
+
+    --akzent: #3ba9dd;         /* hell: nur Icons, Ränder, Linien */
+    --akzent-hell: #29abe2;
+    --akzent-flaeche: #0b6f9c; /* bleibt tief, damit weißer Text lesbar ist */
+
+    --gut: #199e70;
     --warnung: #d98757;
+    --fehler: #e05a4a;
+
+    --reihe-1: #3987e5;
+    --reihe-2: #d95926;
+    --reihe-3: #199e70;
+    --reihe-4: #c98500;
+    --reihe-5: #d55181;
+    --reihe-6: #008300;
+
+    --schatten: 0 1px 2px rgba(0, 0, 0, .5), 0 4px 12px -6px rgba(0, 0, 0, .7);
   }
 }
 
@@ -51,7 +106,6 @@
 }
 
 html {
-  /* Verhindert, dass iOS die Schrift beim Drehen eigenmaechtig vergroessert */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -60,59 +114,72 @@ body {
   background: var(--grund);
   color: var(--schrift);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-#app {
-  max-width: var(--spalte);
-  margin: 0 auto;
-  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-height: 100vh;
-  min-height: 100dvh; /* dvh beruecksichtigt die Browserleiste am Handy */
-}
-
-h1,
-h2 {
+h1, h2, h3 {
   margin: 0;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-h1 {
-  font-size: 1.5rem;
-}
+p { margin: 0; }
 
-h2 {
-  font-size: 1.1rem;
-}
-
-p {
-  margin: 0;
-}
-
-button,
-input,
-select {
+button, input, select {
   font-family: inherit;
   font-size: inherit;
+  color: inherit;
 }
 
-/* Sichtbarer Fokus fuer Tastaturbedienung - niemals wegnehmen,
-   sonst ist die App ohne Maus nicht mehr bedienbar. */
+/* Zahlen in Spalten müssen untereinander stehen. */
+.zahl,
+.kpi-wert,
+.betrag,
+table {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ----------------------------------------------------------
+   Browseroberflächen mitgestalten — Auswahl, Cursor, Bildlauf,
+   Fokus. Das sind die Teile, die sonst nach Standardvorgabe
+   aussehen und die ganze Gestaltung verraten.
+   ---------------------------------------------------------- */
+
+::selection {
+  background: color-mix(in srgb, var(--akzent) 26%, transparent);
+  color: var(--schrift);
+}
+
+input,
+select {
+  caret-color: var(--akzent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--linie) transparent;
+}
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--linie);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover { background-color: var(--gedaempft); background-clip: content-box; }
+
 :focus-visible {
   outline: 2px solid var(--akzent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
