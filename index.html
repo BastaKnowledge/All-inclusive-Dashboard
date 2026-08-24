@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dashboard</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+
+    <!--
+      type="module" ist der Schalter, der import/export moeglich macht.
+      Wichtig: Module funktionieren NICHT ueber file:// - der Browser
+      blockiert sie aus Sicherheitsgruenden. Es braucht einen kleinen
+      lokalen Server. Wie das geht, steht im README.
+    -->
+    <script type="module" src="src/app.js"></script>
   </head>
+
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="app"></div>
   </body>
 </html>

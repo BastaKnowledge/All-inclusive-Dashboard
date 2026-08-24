@@ -1,0 +1,120 @@
+/* ==========================================================
+   base.css — Farben, Schrift, Grundgeruest
+   ==========================================================
+
+   Alle Farben stehen als CSS-Variablen in :root. Wer das Aussehen
+   aendern will, aendert sie HIER und nirgends sonst. In den
+   Komponenten steht nie ein Hex-Wert direkt.
+
+   Das zweite :root gilt, wenn das Geraet auf dunkles Design steht.
+   Nur die Variablen werden neu gesetzt - der restliche CSS-Code
+   bleibt unveraendert und zieht automatisch mit.
+   ========================================================== */
+
+:root {
+  --grund: #f6f7f9;
+  --flaeche: #ffffff;
+  --vertieft: #edeff3;
+  --schrift: #151a21;
+  --schrift-weich: #3d4653;
+  --gedaempft: #69727f;
+  --linie: #dbdfe6;
+  --akzent: #14544a;
+  --akzent-schrift: #0f4038;
+  --akzent-auf-farbe: #ffffff;
+  --warnung: #9c4a22;
+
+  --radius: 10px;
+  --spalte: 640px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0e1216;
+    --flaeche: #151a20;
+    --vertieft: #1b2129;
+    --schrift: #e7eaef;
+    --schrift-weich: #b9c1cc;
+    --gedaempft: #8a939f;
+    --linie: #2a323c;
+    --akzent: #57b8a2;
+    --akzent-schrift: #7fd0bc;
+    --akzent-auf-farbe: #0e1216;
+    --warnung: #d98757;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Verhindert, dass iOS die Schrift beim Drehen eigenmaechtig vergroessert */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--schrift);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: var(--spalte);
+  margin: 0 auto;
+  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh beruecksichtigt die Browserleiste am Handy */
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Sichtbarer Fokus fuer Tastaturbedienung - niemals wegnehmen,
+   sonst ist die App ohne Maus nicht mehr bedienbar. */
+:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
