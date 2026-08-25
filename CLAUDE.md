@@ -49,6 +49,46 @@ Eigenschaft nicht kaputtmachen** — kein Modulwissen in `core/`.
 **Entkopplung.** Module kennen einander nicht. Kommunikation über `core/events.js`
 (`melden` / `lauschen`).
 
+## Gestaltung
+
+Welt: **Metro-Dashboard**, nach einer vom Nutzer vorgegebenen Referenzvorlage.
+Dichtes Kartenraster auf grauem Grund, farbige Kartenköpfe mit Icon und
+Versalien-Titel, KPI-Reihen mit dünnen Trennlinien, Donut mit Legende.
+Scharfe Kanten (`--radius: 2px`). Seitenleiste links, unter 1024px als Schublade.
+
+**Bausteine in `core/ui.js` — Module bauen nur damit, nie mit eigenem CSS:**
+
+```js
+karte({ titel, icon, variante: 'akzent'|'neutral', breite: 1-4 }, kinder)
+kpiReihe([{ label, wert, ton? }])
+donut(segmente, { mitte, mitteLabel })
+icon(name, groesse)   // gezeichnete SVG-Pfade, KEINE Emoji
+el(tag, eigenschaften, kinder)
+```
+
+Ein neues Modul, das diese vier benutzt, sieht automatisch aus wie der Rest.
+Das ist beabsichtigt — kommt neues CSS in ein Modul, ist etwas falsch gelaufen.
+
+**Feste Regeln der Gestaltung:**
+
+- Farben **nur** über die Variablen in `base.css`. Nie ein Hex-Wert in
+  `components.css` oder in einem Modul
+- Kartenköpfe sind bewusst tiefer als in der Vorlage: dort weißer Text auf
+  hellem Cyan mit 2,62:1, hier 5,57:1. **Nicht aufhellen**
+- Die sechs Reihenfarben sind mit dem `dataviz`-Validator geprüft (hell und
+  dunkel, Farbfehlsichtigkeit, Kontrast). Beim Ändern erneut prüfen
+- Donut nur für Teil-zum-Ganzen, **höchstens 6 Segmente**, Legende mit
+  Zahlenwerten ist Pflicht — drei Reihenfarben liegen auf Weiß unter 3:1,
+  die Beschriftung ist das Relief dafür
+- Farbe folgt der **Kategorie**, nie ihrem Rang. Sonst wechselt die Farbe,
+  sobald sich Beträge verschieben
+- Hell und dunkel sind beide gebaut, nicht automatisch umgedreht
+- Icons sind gezeichnete SVG in `core/ui.js` unter `PFADE`. Emoji sind verboten
+
+**Stolperstein, schon einmal passiert:** Media Queries müssen **nach** der
+Basisregel stehen. Bei gleicher Spezifität gewinnt die spätere Regel — sonst
+überschreibt die Basisregel die Media Query stillschweigend.
+
 ## Schnittstelle db.js ↔ sync.js
 
 Vertraglich festgelegt, nicht einseitig ändern:
